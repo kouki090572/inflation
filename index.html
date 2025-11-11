@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>インフレ年収シミュレーター</title>
+
+  <!-- Chart.js（app.jsより先に読み込む） -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- ページ用CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>          
+                  <div class="container">
+                    <div class="header">
+                      <h1 class="main-title">インフレ年収 シミュレーター</h1>
+                      <p class="subtitle">物価上昇で必要になる年収を計算</p>
+                    </div>
+                
+                    <div class="input-section">
+                      <!-- 現在の年収（左上） -->
+                      <div class="input-group order-1">
+                        <label class="input-label" for="currentIncomeRange">現在の年収（万円）</label>
+                        <div class="slider-row">
+                          <input type="range" id="currentIncomeRange" min="0" max="2000" step="10" value="500" />
+                          <input type="number" id="currentIncome" class="number-field" min="0" max="2000" step="10" value="500" />
+                        </div>
+                      </div>
+                
+                      <!-- インフレ率（中央上） -->
+                      <div class="input-group order-2">
+                        <label class="input-label" for="inflationRateRange">インフレ率（%/年）</label>
+                        <div class="slider-row">
+                          <input type="range" id="inflationRateRange" min="0" max="10" step="0.1" value="2" />
+                          <input type="number" id="inflationRate" class="number-field" min="0" max="10" step="0.1" value="2" />
+                        </div>
+                      </div>
+                
+                      <!-- 年間昇給額（右上に固定） -->
+                      <div class="input-group order-3">
+                        <label class="input-label" for="raiseYen">年間昇給額（万円）</label>
+                        <input type="number" class="input-field" id="raiseYen" value="0" min="0" step="1">
+                      </div>
+                
+                      <!-- 年収伸び率（左下） -->
+                      <div class="input-group order-4">
+                        <label class="input-label" for="incomeGrowthRange">年収伸び率（%/年）</label>
+                        <div class="slider-row">
+                          <input type="range" id="incomeGrowthRange" min="0" max="10" step="0.1" value="1" />
+                          <input type="number" id="incomeGrowth" class="number-field" min="0" max="10" step="0.1" value="1" />
+                        </div>
+                      </div>
+      <!-- 年数（右下） -->
+      <div class="input-group order-5">
+                    <label class="input-label" for="yearsRange">シミュレーション年数（1〜30）</label>
+                    <div class="slider-row">
+                      <input type="range" id="yearsRange" min="1" max="30" step="1" value="10" />
+                      <input type="number" id="years" class="number-field" min="1" max="30" step="1" value="10" />
+                    </div>
+                  </div>
+                </div>
+            
+                <button class="calculate-btn" id="calculateBtn">計算する</button>
+
+    <div class="results" id="results">
+      <div class="result-cards">
+        <div class="result-card">
+          <div class="result-title">必要年収</div>
+          <div class="result-value" id="requiredIncome">0<span class="result-unit">万円</span></div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-title">予想年収</div>
+          <div class="result-value" id="expectedIncome">0<span class="result-unit">万円</span></div>
+        </div>
+
+        <div class="result-card" id="gapCard">
+          <div class="result-title">ギャップ</div>
+          <div class="result-value" id="gap">0<span class="result-unit">万円</span></div>
+          <div class="gap-hint" id="breakEvenHint"></div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">年収推移グラフ（赤いゾーン＝不足エリア）</div>
+        <canvas id="incomeChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ページ用JS -->
+  <script src="app.js"></script>
+</body>
+</html>
